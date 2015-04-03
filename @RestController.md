@@ -1,6 +1,6 @@
 @RestController is a stereotype annotation that combines @ResponseBody and @Controller. More than that, it gives more meaning to your Controller and also may carry additional semantics in future releases of the framework.
 
-It is a feature of Spring MVC, not Spring Boot __per se__.
+It is a feature of Spring MVC, not Spring Boot _per se_.
 
 If you annotate your class with @RestController, you do not have to add @ResponseBody to the return  types your methods.
 
