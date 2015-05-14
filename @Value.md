@@ -15,3 +15,6 @@ Annotates properties, and assigns values to those properties.  The values typica
 
 
 ```
+
+#### Default volues
+Default values can be added with a colon followed by the defaults.  These defaults would be used if the specified property has not been set in the properties file(s).
