@@ -1,30 +1,11 @@
-Annotates a class that is used for configuration.  Spring Boot supports--in fact, prefers--class-based configuration.  That means that the 
+Annotates a class that is used for configuration.  Spring Boot supports--in fact, prefers--class-based configuration.  That means that the beans that you used to configure within XML configuration files now can be configured in Java classes, as shown below.
 
 
 ```java
 
 package com.masterpeace.atmosphere.configuration;
 
-import com.masterpeace.atmosphere.security.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
-import org.springframework.security.authentication.AuthenticationProvider;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContext;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
-
+import ...
 
 @Configuration
 @EnableWebSecurity
@@ -110,3 +91,5 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter implements A
 }
 
 ```
+
+Beans are methods that return objects, and those methods are annotated with @Bean.
