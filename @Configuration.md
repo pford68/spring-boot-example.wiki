@@ -92,4 +92,4 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter implements A
 
 ```
 
-Beans are methods that return objects, and those methods are annotated with @Bean.
+Spring beans are created by methods that return objects, and those methods are annotated with @Bean.
