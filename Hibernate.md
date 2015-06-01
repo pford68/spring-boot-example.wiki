@@ -1,7 +1,7 @@
 ## Saving new objects
 #### Can you save a new object with references to existing objects? 
 
-The answer is "yes," but the return value from the save operation might not have the full object, just the parts in the instance that you saved.  The full object will be retrieved from retrieval operation in another transaction, but not in the return value, unless you call the entity manager's ``refresh()`` method on the return value:
+The answer is "yes," but the return value from the save operation might not contain the full object with the entire dependent objects, just the parts in the instance that you saved.  The full object will be retrieved from retrieval operation in another transaction, but not in the return value, unless you call the entity manager's ``refresh()`` method on the return value:
 
 ```java
 
@@ -22,6 +22,8 @@ The answer is "yes," but the return value from the save operation might not have
 ```
 
 In the example above, I injected the entityManager into a service class, rather than a repository.  The reason is that I wanted to continue to let Spring Boot create repository implementations for me.  I could have created a custom repository implementation myself, however, and injecting the EntityManager there might have been a better separation of roles.  I don't know.
+
+The preferred method for saving objects that contain existing dependent objects appears to be to retrieve the full dependent objects first, add them to the new parent instance, then save the new instance.  That seems like too much work to me.
 
 
 ## Joins with HQL
