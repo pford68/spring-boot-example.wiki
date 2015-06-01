@@ -20,3 +20,6 @@
 ```
 
 In the example above, I injected the entityManager into a service class, rather than a repository.  The reason is that I wanted to continue to let Spring Boot create repository implementations for me.  I could have created a custom repository implementation myself, however, and injecting the EntityManager there might have been a better separation of roles.  I don't know.
+
+
+## Joins with HQL
