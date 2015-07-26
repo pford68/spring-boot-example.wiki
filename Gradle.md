@@ -195,7 +195,7 @@ TBD
 ## Projects
 TBD
 
-### [Project Layout]
+### Project Layout
 The default project layout is like Maven's.
 
 | Directory  | Description  |
