@@ -203,6 +203,9 @@ sourceSets {
 }
 ```
 
+The source set configuration makes the ``provided`` dependencies available at compile time, adding them to the compile-time classpath.
+
+
 ## Projects
 TBD
 
