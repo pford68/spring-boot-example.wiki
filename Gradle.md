@@ -170,6 +170,24 @@ repositories {
 }
 ```
 
+To add login credentials to such a repository:
+
+```gradle
+
+repository {
+   maven {
+      credentials {
+         username "myusername"
+         password "password"
+      }
+      url "http://someurl/repo"
+  }
+}
+
+```
+
+
+
 ## Dependencies
 ### Provided
 TBD
