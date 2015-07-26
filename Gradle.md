@@ -135,10 +135,19 @@ include 'services', 'visualizations', 'examples', 'entanglement', 'components'
 ```
 
 ## Repositories
-TBD
+To add a repository to the build, you list in the ``repositories`` closure:
+
+```gradle
+
+repositories {
+   mavenCentral()
+}
+
+``
 
 ## Dependencies
-TBD
+### Provided
+TBF
 
 ## Projects
 TBD
