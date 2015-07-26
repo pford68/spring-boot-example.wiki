@@ -14,7 +14,6 @@
 ## Sample Gradle file
 
 ```gradle
-
 def sourceCompatibility = 1.5
 def version = '1.0'
 
@@ -129,7 +128,6 @@ cargo {
         password = 'tomcat'
     }
 }
-
 ```
 
 ## Settings File
@@ -142,11 +140,9 @@ include 'services', 'visualizations', 'examples', 'entanglement', 'components'
 To add a repository to the build, you list in the ``repositories`` closure:
 
 ```gradle
-
 repositories {
    mavenCentral()
 }
-
 ```
 
 ### Repository Table
@@ -175,7 +171,6 @@ repositories {
 To add login credentials to such a repository:
 
 ```gradle
-
 repository {
    maven {
       credentials {
@@ -185,7 +180,6 @@ repository {
       url "http://someurl/repo"
   }
 }
-
 ```
 
 
