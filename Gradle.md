@@ -216,4 +216,4 @@ Declared in one of two ways:
 In either case, the properties can then be referenced by $<property name>:  e.g., $version.
 
 ## References
-* https://docs.gradle.org/current/userguide/java_plugin.html#N12154 (Project Layout)
+* https://docs.gradle.org/current/userguide/java_plugin.html#N12154 (Project Layout at 23.4)
