@@ -1,1 +1,152 @@
+## Contents
+* [Sample Gradle file](#sample-gradle-file)
+* [settings.gradle](#settings-file)
+* [Repositories](#repositories)
+* [Dependencies](#dependencies)
+* [Projects](#projects)
+* [Properties](#properties)
+
+
+## Sample Gradle file
+
+```gradle
+
+def sourceCompatibility = 1.5
+def version = '1.0'
+
+allprojects {
+    apply plugin: 'java'
+    apply plugin: 'cargo'
+    apply plugin: 'cargo-base'
+    apply plugin: 'war'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+project(':services'){
+    def spring_version = '3.1.1.RELEASE'
+
+    dependencies {
+        testCompile  group: 'junit', name:'junit', version: '4.11'
+        testCompile  group: 'org.springframework', name:'spring-test', version: spring_version
+        testCompile  group: 'org.codehaus.jackson', name:'jackson-mapper-asl', version: '1.8.5'
+        compile group: 'org.slf4j', name:'slf4j-api', version: '1.6.1'
+        compile group: 'ch.qos.logback', name:'logback-classic', version: '1.0.13'
+        compile group: 'javax.inject', name:'javax.inject', version: '1'
+        compile group: 'org.mongodb', name:'mongo-java-driver', version: '2.11.3'
+        compile group: 'org.springframework', name:'spring-core', version: spring_version
+        compile group: 'org.springframework', name:'spring-web', version: spring_version
+        compile group: 'org.springframework', name:'spring-webmvc', version: spring_version
+        compile group: 'org.jboss.resteasy', name:'resteasy-spring', version: '3.0.6.Final'
+    }
+
+
+    war {
+        archiveName = 'aurora-services.war'
+    }
+}
+
+project(':entanglement'){
+
+    war {
+        from 'src'
+        archiveName = 'aurora-entanglement.war'
+    }
+}
+
+project(':examples'){
+
+    war {
+        from 'src'
+        archiveName = 'aurora-examples.war'
+    }
+}
+
+project(':visualizations'){
+
+    war {
+        from 'src'
+        archiveName = 'aurora-visualizations.war'
+    }
+}
+
+project(':components'){
+
+    war {
+        from 'src'
+        archiveName = 'aurora-components.war'
+    }
+}
+
+
+buildscript {
+    repositories {
+        jcenter()
+    }
+
+    dependencies {
+        classpath 'org.gradle.api.plugins:gradle-cargo-plugin:1.4'
+    }
+}
+
+cargo {
+    containerId = 'tomcat7x'
+
+    deployable {
+        file = file('/services/build/libs/aurora-services.war')
+        context = 'aurora-services'
+    }
+
+    deployable {
+       file = file('/entanglement/build/libs/aurora-entanglement.war')
+       context = 'aurora-entanglement'
+    }
+
+    deployable {
+       file = file('/visualizations/build/libs/aurora-visualizations.war')
+       context = 'aurora-visualizations'
+    }
+
+    deployable {
+       file = file('/examples/build/libs/aurora-examples.war')
+       context = 'aurora-examples'
+    }
+
+    deployable {
+        file = file('/examples/build/libs/aurora-components.war')
+        context = 'aurora-components'
+    }
+
+    remote {
+        hostname = 'localhost'
+        username = 'tomcat'
+        password = 'tomcat'
+    }
+}
+
+```
+
+## Settings File
+```gradle
+rootProject.name = 'aurora'
+include 'services', 'visualizations', 'examples', 'entanglement', 'components'
+```
+
+## Repositories
 TBD
+
+## Dependencies
+TBD
+
+## Projects
+TBD
+
+## Properties
+Declared in one of two ways:
+
+1. Using the ``def`` keyword for local properties
+1. Using ``ext``, for "extra properties."
+
+In either case, the properties can then be referenced by $<property name>:  e.g., $version.
