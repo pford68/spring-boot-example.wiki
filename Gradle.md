@@ -6,6 +6,8 @@
   * [Custom Repositories](#custom-repositories)
 * [Dependencies](#dependencies)
 * [Projects](#projects)
+  * [Project Layout](#project-layout)
+  * [Source Sets](#source-sets)
 * [Properties](#properties)
 
 
@@ -206,6 +208,23 @@ The default project layout is like Maven's.
 | src/test/resources | The resource directory for tests |
 | src/_sourceSet_/java | The Java source directory for the given source set |
 | src/_sourceSet_/resources | The resource directory for the given source set |
+
+### Source Sets
+Source sets allow you to customize the project layout.
+
+```gradle
+// Source set example
+sourceSets {
+    main {
+        java {
+            srcDir 'src/java'
+        }
+        resources {
+            srcDir 'src/resources'
+        }
+    }
+}
+```
 
 ## Properties
 Declared in one of two ways:
