@@ -146,9 +146,9 @@ repositories {
 ```
 
 ### Repository Table
-|Repository    | Value
--------------------------------
-| Maven Central| mavenCentral()
+|Repository    | Value  |
+|-------------- |----------------- |
+| Maven Central| mavenCentral() |
 
 ## Dependencies
 ### Provided
