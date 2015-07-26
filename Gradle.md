@@ -5,6 +5,8 @@
   * [Repository Table](#repository-table)
   * [Custom Repositories](#custom-repositories)
 * [Dependencies](#dependencies)
+  * [Scopes](#scopes)
+    * [Provided](#provided)
 * [Projects](#projects)
   * [Project Layout](#project-layout)
   * [Source Sets](#source-sets)
