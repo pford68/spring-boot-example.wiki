@@ -189,7 +189,7 @@ repository {
 ## Dependencies
 ### Scopes
 #### Provided
-The ``provided`` scope requires some configuring in order to behave as you would expect--making a dependency available to a project at compile time, but **not** distributing the dependency with the project.  In short, you have to add a configuration and a source set as described [here](https://discuss.gradle.org/t/how-do-i-best-define-dependencies-as-provided/6412)
+The ``provided`` scope requires some configuring in order to behave as you would expect--making a dependency available to a project at compile time, but **not** distributing the dependency with the project.  In short, you have to add a configuration and a source set as described [here](https://discuss.gradle.org/t/how-do-i-best-define-dependencies-as-provided/6412).
 
 ```gradle
 // Enabling provided scope
