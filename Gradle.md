@@ -191,14 +191,14 @@ The ``provided`` scope requires some configuring in order to behave as you would
 
 ```gradle
 // Enabling provided scope
-    configurations {
-        provided
-        compile.extendsFrom provided
-    }
+configurations {
+   provided
+   compile.extendsFrom provided
+}
 
-    sourceSets {
-        main { compileClasspath += configurations.provided }
-    }
+sourceSets {
+   main { compileClasspath += configurations.provided }
+}
 ```
 
 ## Projects
