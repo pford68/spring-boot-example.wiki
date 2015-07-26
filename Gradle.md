@@ -195,6 +195,18 @@ TBD
 ## Projects
 TBD
 
+### [Project Layout]
+The default project layout is like Maven's.
+
+| Directory  | Description  |
+|------------|--------------|
+| src/main/java | The Java source directory |
+| src/main/resources | The project resources |
+| src/test/java  | The test sources directory |
+| src/test/resources | The resource directory for tests |
+| src/_sourceSet_/java | The Java source directory for the given source set |
+| src/_sourceSet_/resources | The resource directory for the given source set |
+
 ## Properties
 Declared in one of two ways:
 
@@ -202,3 +214,6 @@ Declared in one of two ways:
 1. Using ``ext``, for "extra properties."
 
 In either case, the properties can then be referenced by $<property name>:  e.g., $version.
+
+## References
+* https://docs.gradle.org/current/userguide/java_plugin.html#N12154 (Project Layout)
