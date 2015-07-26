@@ -2,6 +2,8 @@
 * [Sample Gradle file](#sample-gradle-file)
 * [settings.gradle](#settings-file)
 * [Repositories](#repositories)
+  * [Repository Table](#repository-table)
+  * [Custom Repositories](#custom-repositories)
 * [Dependencies](#dependencies)
 * [Projects](#projects)
 * [Properties](#properties)
