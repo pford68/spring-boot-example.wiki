@@ -148,9 +148,19 @@ repositories {
 ### Repository Table
 |Repository    | Value  | Description |
 |-------------- |----------------- |-------------------|
-| Maven Central| mavenCentral() | http://repo1.maven.org/maven2) |
+| Maven Central| mavenCentral() | http://repo1.maven.org/maven2 |
 | Bintray's JCenter | jCenter() | An up-to-date collection of all popular Maven and Bintray artifacts |
 | Your local repo  | mavenLocal() | Use this for using the output of one subproject in another  |
+
+### Custom repositories
+
+``` gradle
+repositories {
+    maven {
+        url "http://repo.mycompany.com/maven2"
+    }
+}
+```
 
 ## Dependencies
 ### Provided
