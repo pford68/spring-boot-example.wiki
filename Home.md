@@ -6,3 +6,59 @@ This sample project is simply for my own edification, answering my own questions
 Spring Boot is a Spring project aimed at making creating production-ready code easier and faster.  One way it does so is through "starter POMs," which you add to your build file (either Maven or Gradle) dependencies.  Each starter POM adds a set of dependencies to your app, given it an entire set functionality at once--such as JPA support, websocket support, or Spring Security.  Each starter POM also adds a number of annotations that add great functionality with little effort. 
 
 Spring Boot is also designed to encourage certain practices that speed development.  The normal support for component scanning is still present, but one change is that Spring Boot encourages the use of class-based configuration instead of XML configuration.  Another encouraged practices is deploying the application as a JAR, instead of a WAR, and running the application with an embedded server. This obviously aids testing and development, but Spring Boot recommends it for production as well.
+
+
+## Up and Running
+A good guide can be found [here](https://spring.io/guides/gs/spring-boot/), but the steps can be summed up as follows:
+
+1. Create a Gradle file like the one below, adding the _spring-boot_ Gradle plugin, and adding the following starter POM as a compile dependency:  org.springframework.boot:spring-boot-starter-web.
+1. Create a main class annotated with @SpringBootApplication and implement the _main_ method.
+1. Run the Gradle _run_ task to start the application.  That task builds the application as a JAR and runs it from an embedded server.
+
+### Example Spring Boot Gradle file
+```groovy
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath("org.springframework.boot:spring-boot-gradle-plugin:1.2.2.RELEASE")
+    }
+}
+
+apply plugin: 'java'
+apply plugin: 'eclipse'
+apply plugin: 'idea'
+apply plugin: 'spring-boot'
+
+jar {
+    baseName = 'gs-spring-boot'
+    version =  '0.1.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+sourceCompatibility = 1.7
+targetCompatibility = 1.7
+
+dependencies {
+    // tag::jetty[]
+    compile("org.springframework.boot:spring-boot-starter-web") {
+        exclude module: "spring-boot-starter-tomcat"
+    }
+    compile("org.springframework.boot:spring-boot-starter-jetty")
+    // end::jetty[]
+    // tag::actuator[]
+    compile("org.springframework.boot:spring-boot-starter-actuator")
+    // end::actuator[]
+    testCompile("junit:junit")
+    testCompile("org.springframework.boot:spring-boot-starter-test")
+}
+
+task wrapper(type: Wrapper) {
+    gradleVersion = '2.3'
+}
+```
+
