@@ -15,3 +15,7 @@ I go into more detail about using Docker elsewhere.
 This is the traditional method.
 
 TBD
+
+
+## References
+* http://plainoldobjects.com/2014/11/16/deploying-spring-boot-based-microservices-with-docker/
