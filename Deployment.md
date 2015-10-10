@@ -9,7 +9,7 @@ This is the method recommended by Spring Boot.  In this scenario, the applicatio
 1. On the destination machine, pull the container's image from DockerHub.
 1. Build the container and run the container and application.
 
-I go into more detail about using Docker elsewhere.
+For more on Docker, see the [Wiki article](/docker)
 
 ## Deploying as a WAR
 This is the traditional method.
