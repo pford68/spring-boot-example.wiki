@@ -1,3 +1,11 @@
+To include these in the project, add the following starter POM to the dependencies list in the Gradle file:
+
+```groovy
+compile 'org.springframework.boot:spring-boot-starter-data-jpa'
+```
+### Entities
+These are marked with the @Entity annotation, as always in JPA.  Such classes are detected when components are scanned.
+
 ## Saving new objects
 #### Can you save a new object with references to existing objects? 
 
