@@ -62,3 +62,35 @@ task wrapper(type: Wrapper) {
 }
 ```
 
+## Main class
+This class bootstraps the application.  It doesn't need to extend anything, but you'll want to annotation it with @SpringBootAnnotation to mark it as the main class.  That annotation is a shortcut for a number of annotations, and exemplifies the way Spring Boot simplifies Spring development.
+
+```java
+package hello;
+
+import java.util.Arrays;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
+
+@SpringBootApplication
+public class Application {
+
+    public static void main(String[] args) {
+        ApplicationContext ctx = SpringApplication.run(Application.class, args);
+
+        System.out.println("Let's inspect the beans provided by Spring Boot:");
+
+        String[] beanNames = ctx.getBeanDefinitionNames();
+        Arrays.sort(beanNames);
+        for (String beanName : beanNames) {
+            System.out.println(beanName);
+        }
+    }
+
+}
+```
+
+Note that Spring will automatically scan any subdirectories in the main class's directory.  However, that will not include test directories, so adding a @ComponentScan annotation is still necessary in order to scan the proper packages, nor matter where they are in the file structure.
+
