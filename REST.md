@@ -1,0 +1,2 @@
+## REST services
+Classes providing RESTful services are marked with the @RestController annotation, which as another shortcut annotation that does the work of several older annotations.  As usual each RESTful service method is marked with @RequestMapping.  The @ResponseBody annotation is no longer required on return types in Spring Boot.
