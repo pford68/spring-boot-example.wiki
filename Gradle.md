@@ -248,3 +248,6 @@ In either case, the properties can then be referenced by $<property name>:  e.g.
 
 ## References
 * https://docs.gradle.org/current/userguide/java_plugin.html#N12154 (Project Layout at 23.4)
+
+## Related
+* Gradle Examples Wiki](https://github.com/pford68/gradle-examples/wiki)
