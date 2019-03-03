@@ -68,7 +68,7 @@ task wrapper(type: Wrapper) {
 ```
 
 ## Main class
-This class bootstraps the application.  It doesn't need to extend anything, but you'll want to annotation it with @SpringBootAnnotation to mark it as the main class.  That annotation is a shortcut for a number of annotations, and exemplifies the way Spring Boot simplifies Spring development.
+This class bootstraps the application.  It doesn't need to extend anything, but you'll want to annotation it with `@SpringBootAnnotation` to mark it as the main class.  That annotation is a shortcut for a number of annotations, and exemplifies the way Spring Boot simplifies Spring development.
 
 ```java
 package hello;
@@ -97,5 +97,7 @@ public class Application {
 }
 ```
 
-Note that Spring will automatically scan any subdirectories in the main class's directory.  However, that will not include test directories, so adding a @ComponentScan annotation is still necessary in order to scan the proper packages, nor matter where they are in the file structure.
+* Note that Spring will automatically scan any subdirectories in the main class's directory.  However, that will not include test directories, so adding a `@ComponentScan` annotation is still necessary in order to scan the proper packages, nor matter where they are in the file structure.
+* The `main()` method uses Spring Boot’s `SpringApplication.run()` method to launch an application. 
+* Did you notice that there wasn’t a single line of XML? No web.xml file either. This web application is 100% pure Java and you didn’t have to deal with configuring any plumbing or infrastructure.
 
