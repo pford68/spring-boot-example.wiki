@@ -20,7 +20,7 @@ The answer is "yes," but the return value from the save operation might not cont
 
     @Transactional
     public Iterable<Volume> save(List<Volume> volumes) {
-        Iterable<Volume> result = this.repository.save(volumes);
+        Iterable<Volume> result = this.repository.saveAll(volumes);   // Changed with Spring Boot 2.x
 
         for (Volume volume : result){
             entityManager.refresh(volume);
