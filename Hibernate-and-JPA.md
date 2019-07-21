@@ -3,7 +3,7 @@ To include these in the project, add the following starter POM to the dependenci
 ```groovy
 compile 'org.springframework.boot:spring-boot-starter-data-jpa'
 ```
-### Entities
+## Entities
 These are marked with the @Entity annotation, as always in JPA.  Such classes are detected when components are scanned.
 
 ## Saving new objects
