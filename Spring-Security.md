@@ -39,4 +39,3 @@ spring.security.oauth2.resourceserver.jwt.issuer-uri= # URI that an OpenID Conne
 ``` 
 
 ## References
-* https://www.baeldung.com/spring-data-repositories
