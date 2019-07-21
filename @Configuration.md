@@ -102,4 +102,4 @@ private static final String LOGIN_PATH = "/users/login";
 
 ```
 
-Spring beans are created by methods that return objects, and those methods are annotated with @Bean.
+Spring beans are created by methods that return objects, and those methods are annotated with `@Bean`.
