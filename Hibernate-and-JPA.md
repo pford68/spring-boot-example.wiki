@@ -6,7 +6,7 @@ compile 'org.springframework.boot:spring-boot-starter-data-jpa'
 ## Entities
 These are marked with the @Entity annotation, as always in JPA.  Such classes are detected when components are scanned.
 
-## Saving new objects
+### Saving new objects
 #### Can you save a new object with references to existing objects? 
 
 The answer is "yes," but the return value from the save operation might not contain the full object with the entire dependent objects, just the parts in the instance that you saved.  The full object will be retrieved from retrieval operation in another transaction, but not in the return value, unless you call the entity manager's ``refresh()`` method on the return value:
