@@ -3,7 +3,7 @@ This is the method recommended by Spring Boot.  In this scenario, the applicatio
 
 ### Steps
 1. Run the ``build`` task:  e.g., ``gradle build``.  This produces an uber-JAR containing the Spring Boot dependencies as well as your code.
-  * Note that the ``jar`` task is not sufficient:  it will not create an uber-JAR.
+   * Note that the ``jar`` task is not sufficient:  it will not create an uber-JAR.
 1. Use Docker to create a container containing the JAR.
 1. Push the container's image to DockerHub.
 1. On the destination machine, pull the container's image from DockerHub.
