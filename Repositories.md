@@ -10,6 +10,10 @@ public interface UserRepository extends CrudRepository<User, Long>{
     User findByEmail(String email);
 }
 ```
+* This is the go-to repository, providing everything needed for a CRUD application.
+* This should be your first choice.
 
 
 ## JpaRespository
+* Is further down the inheritance hierarchy from CrudRepository, so it inherits the latter's methods.
+* Use this over CrudRepository only when you need the extra functionality it provides.
