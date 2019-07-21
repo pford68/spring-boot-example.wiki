@@ -9,9 +9,9 @@ To add Spring Security support, add the following starter POM as a compile depen
 ### configureGlobal vs. configure vs. configurationAuthentication
 ### jdbcAuthentication() vs. custom UserDetailsService
 
+
 ## Disabling Spring Security
 To do so, annotate the Configuration class that configures the security beans with a profile, then make a different profile active.  The SPRING_PROFILES_ACTIVE environment variable can also be used to override the active profile listed in application.properties.
-
 
 
 ## Spring Security in Spring Boot 2.x
@@ -19,7 +19,6 @@ Security is largely configured with classes now.  Only a few properties remain.
 
 ### Remaining properties
 ```properties
-
 # ----------------------------------------
 # SECURITY PROPERTIES
 # ----------------------------------------
@@ -36,5 +35,5 @@ spring.security.oauth2.client.registration.*= # OAuth client registrations.
 
 # SECURITY OAUTH2 RESOURCE SERVER (OAuth2ResourceServerProperties)
 spring.security.oauth2.resourceserver.jwt.jwk-set-uri= # JSON Web Key URI to use to verify the JWT token.
-   spring.security.oauth2.resourceserver.jwt.issuer-uri= # URI that an OpenID Connect Provider asserts as its Issuer Identifier.
+spring.security.oauth2.resourceserver.jwt.issuer-uri= # URI that an OpenID Connect Provider asserts as its Issuer Identifier.
 ``` 
