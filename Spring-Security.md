@@ -37,3 +37,6 @@ spring.security.oauth2.client.registration.*= # OAuth client registrations.
 spring.security.oauth2.resourceserver.jwt.jwk-set-uri= # JSON Web Key URI to use to verify the JWT token.
 spring.security.oauth2.resourceserver.jwt.issuer-uri= # URI that an OpenID Connect Provider asserts as its Issuer Identifier.
 ``` 
+
+## References
+* https://www.baeldung.com/spring-data-repositories
